@@ -8,7 +8,6 @@ Unified optimal transport interface. `linear/` covers problems with a cost betwe
 
 | Component | Description |
 |-----------|-------------|
-| [types.py](./types.py) | Shared type aliases (`NumericArray`, `FloatArray`, `IntegerArray`). |
 | [method.py](./method.py) | `TransportMethod` enum of the methods that produce a plan. |
 | [cost_metric.py](./cost_metric.py) | `CostMetric` enum of ground metrics for building cost matrices from samples. |
 | [array_validation.py](./array_validation.py) | Validation of input arrays and marginal weights. |

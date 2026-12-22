@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
+from array_type import Float64Array
+
 from ..method import TransportMethod
 from ..plan import TransportPlan
-from ..types import FloatArray
 from .problem import GromovWassersteinProblem
 
 
@@ -47,4 +48,4 @@ class GromovWassersteinSolver(ABC):
     @abstractmethod
     def _compute_plan_and_cost(
         self, problem: GromovWassersteinProblem
-    ) -> tuple[FloatArray, float]: ...
+    ) -> tuple[Float64Array, float]: ...

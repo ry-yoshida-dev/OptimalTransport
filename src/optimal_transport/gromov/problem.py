@@ -4,11 +4,11 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import ot
+from array_type import Float64Array, NumericArray
 from numpy.typing import ArrayLike
 
 from ..array_validation import to_marginal_weights, to_read_only_float_array
 from ..cost_metric import CostMetric
-from ..types import FloatArray, NumericArray
 
 
 @dataclass(frozen=True, eq=False)
@@ -21,22 +21,22 @@ class GromovWassersteinProblem:
 
     Attributes
     ----------
-    source_cost_matrix : FloatArray
+    source_cost_matrix : Float64Array
         The read-only cost between source points, with shape
         (n_source, n_source).
-    target_cost_matrix : FloatArray
+    target_cost_matrix : Float64Array
         The read-only cost between target points, with shape
         (n_target, n_target).
-    source_weights : FloatArray
+    source_weights : Float64Array
         The read-only source marginal with shape (n_source,).
-    target_weights : FloatArray
+    target_weights : Float64Array
         The read-only target marginal with shape (n_target,).
     """
 
-    source_cost_matrix: FloatArray = field(init=False)
-    target_cost_matrix: FloatArray = field(init=False)
-    source_weights: FloatArray = field(init=False)
-    target_weights: FloatArray = field(init=False)
+    source_cost_matrix: Float64Array = field(init=False)
+    target_cost_matrix: Float64Array = field(init=False)
+    source_weights: Float64Array = field(init=False)
+    target_weights: Float64Array = field(init=False)
 
     def __init__(
         self,
@@ -118,7 +118,7 @@ class GromovWassersteinProblem:
         )
 
     @staticmethod
-    def _to_square_matrix(values: ArrayLike, name: str) -> FloatArray:
+    def _to_square_matrix(values: ArrayLike, name: str) -> Float64Array:
         matrix = to_read_only_float_array(values, name, ndim=2)
         if matrix.shape[0] != matrix.shape[1]:
             raise ValueError(f"{name} must be square, got shape {matrix.shape}")

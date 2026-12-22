@@ -4,11 +4,11 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import ot
+from array_type import Float64Array, NumericArray
 from numpy.typing import ArrayLike
 
 from ..array_validation import to_marginal_weights, to_read_only_float_array
 from ..cost_metric import CostMetric
-from ..types import FloatArray, NumericArray
 
 
 @dataclass(frozen=True, eq=False)
@@ -18,18 +18,18 @@ class LinearTransportProblem:
 
     Attributes
     ----------
-    cost_matrix : FloatArray
+    cost_matrix : Float64Array
         The read-only cost of moving unit mass from source point i to target
         point j, with shape (n_source, n_target).
-    source_weights : FloatArray
+    source_weights : Float64Array
         The read-only source marginal with shape (n_source,).
-    target_weights : FloatArray
+    target_weights : Float64Array
         The read-only target marginal with shape (n_target,).
     """
 
-    cost_matrix: FloatArray = field(init=False)
-    source_weights: FloatArray = field(init=False)
-    target_weights: FloatArray = field(init=False)
+    cost_matrix: Float64Array = field(init=False)
+    source_weights: Float64Array = field(init=False)
+    target_weights: Float64Array = field(init=False)
 
     def __init__(
         self,

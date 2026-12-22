@@ -4,11 +4,11 @@ from dataclasses import dataclass, field
 from typing import ClassVar
 
 import numpy as np
+from array_type import Float64Array, Int64Array, NumericArray
 from numpy.typing import ArrayLike
 
 from .array_validation import to_read_only_float_array
 from .method import TransportMethod
-from .types import FloatArray, IntegerArray, NumericArray
 
 
 @dataclass(frozen=True, eq=False)
@@ -18,7 +18,7 @@ class TransportPlan:
 
     Attributes
     ----------
-    matrix : FloatArray
+    matrix : Float64Array
         The read-only coupling with shape (n_source, n_target); entry (i, j) is
         the mass moved from source point i to target point j.
     cost : float
@@ -32,7 +32,7 @@ class TransportPlan:
     UNASSIGNED: ClassVar[int] = -1
     """Assignment value of source points that send no mass."""
 
-    matrix: FloatArray = field(init=False)
+    matrix: Float64Array = field(init=False)
     cost: float = field(init=False)
     method: TransportMethod = field(init=False)
 
@@ -45,25 +45,25 @@ class TransportPlan:
         object.__setattr__(self, "method", method)
 
     @property
-    def source_marginal(self) -> FloatArray:
+    def source_marginal(self) -> Float64Array:
         """
         Get the mass sent from each source point.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The row sums with shape (n_source,).
         """
         return self.matrix.sum(axis=1)
 
     @property
-    def target_marginal(self) -> FloatArray:
+    def target_marginal(self) -> Float64Array:
         """
         Get the mass received by each target point.
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The column sums with shape (n_target,).
         """
         return self.matrix.sum(axis=0)
@@ -80,13 +80,13 @@ class TransportPlan:
         """
         return float(self.matrix.sum())
 
-    def get_assignments(self) -> IntegerArray:
+    def get_assignments(self) -> Int64Array:
         """
         Get the target point receiving the most mass from each source point.
 
         Returns
         -------
-        IntegerArray
+        Int64Array
             The target index per source point with shape (n_source,); source
             points that send no mass get ``UNASSIGNED``.
         """
@@ -94,7 +94,7 @@ class TransportPlan:
         assignments[self.source_marginal <= 0] = self.UNASSIGNED
         return assignments
 
-    def barycentric_projection(self, target_points: NumericArray) -> FloatArray:
+    def barycentric_projection(self, target_points: NumericArray) -> Float64Array:
         """
         Map each source point to the mass-weighted mean of its target points.
 
@@ -105,7 +105,7 @@ class TransportPlan:
 
         Returns
         -------
-        FloatArray
+        Float64Array
             The projected source points with shape (n_source, n_features).
 
         Raises
@@ -124,5 +124,7 @@ class TransportPlan:
             raise ValueError(
                 f"source points {unassigned.tolist()} send no mass and have no barycentric projection"
             )
-        projected: FloatArray = (self.matrix @ target_points) / source_marginal[:, None]
+        projected: Float64Array = (self.matrix @ target_points) / source_marginal[
+            :, None
+        ]
         return projected

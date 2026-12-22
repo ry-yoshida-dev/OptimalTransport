@@ -5,9 +5,9 @@ from dataclasses import dataclass
 from typing import override
 
 import ot
+from array_type import Float64Array
 
 from ...method import TransportMethod
-from ...types import FloatArray
 from ..entropic_regularization import EntropicRegularization
 from ..problem import LinearTransportProblem
 from ..solver import LinearTransportSolver
@@ -68,7 +68,7 @@ class UnbalancedSinkhornSolver(LinearTransportSolver):
         return False
 
     @override
-    def _compute_plan(self, problem: LinearTransportProblem) -> FloatArray:
+    def _compute_plan(self, problem: LinearTransportProblem) -> Float64Array:
         with warnings.catch_warnings():
             # POT always warns that its reference matrix c is replaced for the
             # entropy term; this API never passes c, so the warning is noise.

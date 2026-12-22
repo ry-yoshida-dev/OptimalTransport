@@ -3,13 +3,12 @@ from __future__ import annotations
 from typing import cast
 
 import numpy as np
-
-from optimal_transport.types import FloatArray
+from array_type import Float64Array
 
 
 def shifted_points(
     n_source: int = 6, n_target: int = 8, *, seed: int = 0
-) -> tuple[FloatArray, FloatArray]:
+) -> tuple[Float64Array, Float64Array]:
     """Return a 2-D source cloud and a target cloud shifted away from it."""
     rng = np.random.default_rng(seed)
     source = rng.standard_normal((n_source, 2))
@@ -19,7 +18,7 @@ def shifted_points(
 
 def permuted_points(
     n_points: int = 6, *, seed: int = 0
-) -> tuple[FloatArray, FloatArray, list[int]]:
+) -> tuple[Float64Array, Float64Array, list[int]]:
     """Return a point set, a permutation of it, and the permutation indices."""
     rng = np.random.default_rng(seed)
     source = rng.standard_normal((n_points, 2)) * 3.0

@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import numpy as np
+from array_type import Float64Array
 from numpy.typing import ArrayLike
 
-from .types import FloatArray
 
-
-def to_read_only_float_array(values: ArrayLike, name: str, ndim: int) -> FloatArray:
+def to_read_only_float_array(values: ArrayLike, name: str, ndim: int) -> Float64Array:
     """
     Copy values into a read-only float64 array and validate its shape and contents.
 
@@ -23,7 +22,7 @@ def to_read_only_float_array(values: ArrayLike, name: str, ndim: int) -> FloatAr
 
     Returns
     -------
-    FloatArray
+    Float64Array
         The owned, read-only array.
 
     Raises
@@ -43,7 +42,9 @@ def to_read_only_float_array(values: ArrayLike, name: str, ndim: int) -> FloatAr
     return array
 
 
-def to_marginal_weights(weights: ArrayLike | None, size: int, name: str) -> FloatArray:
+def to_marginal_weights(
+    weights: ArrayLike | None, size: int, name: str
+) -> Float64Array:
     """
     Validate marginal weights, defaulting to the uniform distribution.
 
@@ -59,7 +60,7 @@ def to_marginal_weights(weights: ArrayLike | None, size: int, name: str) -> Floa
 
     Returns
     -------
-    FloatArray
+    Float64Array
         The owned, read-only weights with shape (size,).
 
     Raises

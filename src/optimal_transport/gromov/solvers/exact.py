@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 import ot
+from array_type import Float64Array
 
 from ...method import TransportMethod
-from ...types import FloatArray
 from ..loss import GromovLoss
 from ..problem import GromovWassersteinProblem
 from ..solver import GromovWassersteinSolver
@@ -51,7 +51,7 @@ class ExactGromovWassersteinSolver(GromovWassersteinSolver):
     @override
     def _compute_plan_and_cost(
         self, problem: GromovWassersteinProblem
-    ) -> tuple[FloatArray, float]:
+    ) -> tuple[Float64Array, float]:
         matrix, log = ot.gromov.gromov_wasserstein(
             problem.source_cost_matrix,
             problem.target_cost_matrix,

@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import override
 
 import ot
+from array_type import Float64Array
 
 from ...method import TransportMethod
-from ...types import FloatArray
 from ..problem import LinearTransportProblem
 from ..sinkhorn_algorithm import SinkhornAlgorithm
 from ..solver import LinearTransportSolver
@@ -54,7 +54,7 @@ class SinkhornSolver(LinearTransportSolver):
         return True
 
     @override
-    def _compute_plan(self, problem: LinearTransportProblem) -> FloatArray:
+    def _compute_plan(self, problem: LinearTransportProblem) -> Float64Array:
         return ot.sinkhorn(
             problem.source_weights,
             problem.target_weights,

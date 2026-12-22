@@ -3,10 +3,10 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 import numpy as np
+from array_type import Float64Array
 
 from ..method import TransportMethod
 from ..plan import TransportPlan
-from ..types import FloatArray
 from .problem import LinearTransportProblem
 
 
@@ -71,4 +71,4 @@ class LinearTransportSolver(ABC):
         """
 
     @abstractmethod
-    def _compute_plan(self, problem: LinearTransportProblem) -> FloatArray: ...
+    def _compute_plan(self, problem: LinearTransportProblem) -> Float64Array: ...
