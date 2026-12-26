@@ -8,4 +8,5 @@ Entropy-regularized Gromov-Wasserstein transport solved by POT's projected gradi
 
 | Component | Description |
 |-----------|-------------|
-| [solver.py](./solver.py) | `EntropicGromovWassersteinSolver`. |
+| [parameter.py](./parameter.py) | `EntropicGromovWassersteinParameters`, the validated settings. |
+| [solver.py](./solver.py) | `EntropicGromovWassersteinSolver`, driven by `EntropicGromovWassersteinParameters`. |

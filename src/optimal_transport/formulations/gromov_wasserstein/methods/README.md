@@ -2,7 +2,7 @@
 
 ## Overview
 
-Concrete `GromovWassersteinSolver` implementations, one folder per method.
+One folder per method, holding its parameter dataclass and the concrete `GromovWassersteinSolver` it drives. [config/](../../../config/README.md) holds a YAML preset of each.
 
 ## Components
 

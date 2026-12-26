@@ -8,4 +8,5 @@ Gromov-Wasserstein transport solved by POT's conditional gradient (`ot.gromov.gr
 
 | Component | Description |
 |-----------|-------------|
-| [solver.py](./solver.py) | `ExactGromovWassersteinSolver`. |
+| [parameter.py](./parameter.py) | `ExactGromovWassersteinParameters`, the validated settings. |
+| [solver.py](./solver.py) | `ExactGromovWassersteinSolver`, driven by `ExactGromovWassersteinParameters`. |

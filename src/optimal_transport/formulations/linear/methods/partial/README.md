@@ -8,4 +8,5 @@ Exact transport of a fixed amount of mass, solved by POT's `ot.partial.partial_w
 
 | Component | Description |
 |-----------|-------------|
-| [solver.py](./solver.py) | `PartialSolver`. |
+| [parameter.py](./parameter.py) | `PartialParameters`, the validated settings. |
+| [solver.py](./solver.py) | `PartialSolver`, driven by `PartialParameters`. |

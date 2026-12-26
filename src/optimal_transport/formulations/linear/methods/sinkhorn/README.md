@@ -8,5 +8,6 @@ Entropy-regularized optimal transport solved by POT's `ot.sinkhorn`.
 
 | Component | Description |
 |-----------|-------------|
-| [solver.py](./solver.py) | `SinkhornSolver`. |
+| [parameter.py](./parameter.py) | `SinkhornParameters`, the validated settings. |
+| [solver.py](./solver.py) | `SinkhornSolver`, driven by `SinkhornParameters`. |
 | [algorithm.py](./algorithm.py) | `SinkhornAlgorithm` enum of iteration schemes. |

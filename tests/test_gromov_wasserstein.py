@@ -5,7 +5,9 @@ import unittest
 import numpy as np
 
 from optimal_transport import (
+    EntropicGromovWassersteinParameters,
     EntropicGromovWassersteinSolver,
+    ExactGromovWassersteinParameters,
     ExactGromovWassersteinSolver,
     GromovWassersteinLoss,
     GromovWassersteinProblem,
@@ -36,17 +38,19 @@ class TestGromovWassersteinProblem(unittest.TestCase):
 class TestGromovWassersteinSolvers(unittest.TestCase):
     def test_parameter_validation(self) -> None:
         with self.assertRaises(ValueError):
-            _ = ExactGromovWassersteinSolver(max_iterations=0)
+            _ = ExactGromovWassersteinParameters(max_iterations=0)
         with self.assertRaises(ValueError):
-            _ = ExactGromovWassersteinSolver(relative_tolerance=-1.0)
+            _ = ExactGromovWassersteinParameters(relative_tolerance=-1.0)
         with self.assertRaises(ValueError):
-            _ = ExactGromovWassersteinSolver(absolute_tolerance=-1.0)
+            _ = ExactGromovWassersteinParameters(absolute_tolerance=-1.0)
         with self.assertRaises(ValueError):
-            _ = EntropicGromovWassersteinSolver(regularization=0.0)
+            _ = EntropicGromovWassersteinParameters(regularization=0.0)
         with self.assertRaises(ValueError):
-            _ = EntropicGromovWassersteinSolver(regularization=0.1, max_iterations=0)
+            _ = EntropicGromovWassersteinParameters(
+                regularization=0.1, max_iterations=0
+            )
         with self.assertRaises(ValueError):
-            _ = EntropicGromovWassersteinSolver(regularization=0.1, tolerance=-1.0)
+            _ = EntropicGromovWassersteinParameters(regularization=0.1, tolerance=-1.0)
 
     def test_isometric_spaces_have_zero_discrepancy(self) -> None:
         source, target, _ = permuted_points()
@@ -60,8 +64,12 @@ class TestGromovWassersteinSolvers(unittest.TestCase):
         source, target, _ = permuted_points()
         problem = GromovWassersteinProblem.from_samples(source, target)
         for solver in (
-            ExactGromovWassersteinSolver(loss=GromovWassersteinLoss.SQUARE),
-            EntropicGromovWassersteinSolver(regularization=5.0),
+            ExactGromovWassersteinSolver(
+                ExactGromovWassersteinParameters(loss=GromovWassersteinLoss.SQUARE)
+            ),
+            EntropicGromovWassersteinSolver(
+                EntropicGromovWassersteinParameters(regularization=5.0)
+            ),
         ):
             plan = solver.solve(problem)
             np.testing.assert_allclose(

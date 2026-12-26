@@ -1,9 +1,11 @@
 from .algorithm import UnbalancedSinkhornAlgorithm
+from .parameter import UnbalancedSinkhornParameters
 from .regularization import EntropicRegularization
 from .solver import UnbalancedSinkhornSolver
 
 __all__ = [
-    "EntropicRegularization",
     "UnbalancedSinkhornAlgorithm",
+    "UnbalancedSinkhornParameters",
+    "EntropicRegularization",
     "UnbalancedSinkhornSolver",
 ]

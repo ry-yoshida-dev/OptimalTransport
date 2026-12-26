@@ -1,19 +1,27 @@
 from __future__ import annotations
 
 import unittest
+from typing import cast
 
 import numpy as np
 
-from optimal_transport import ExactSolver, LinearTransportProblem, TransportMethod
+from optimal_transport import (
+    ExactParameters,
+    ExactSolver,
+    LinearTransportProblem,
+    TransportMethod,
+)
 from tests.helpers import permuted_points, shifted_points
 
 
 class TestExactSolver(unittest.TestCase):
     def test_parameter_validation(self) -> None:
         with self.assertRaises(ValueError):
-            _ = ExactSolver(max_iterations=0)
+            _ = ExactParameters(max_iterations=0)
         with self.assertRaises(ValueError):
-            _ = ExactSolver(n_threads=0)
+            _ = ExactParameters(n_threads=0)
+        with self.assertRaises(TypeError):
+            _ = ExactParameters(max_iterations=cast(int, 1.5))
 
     def test_recovers_permutation(self) -> None:
         source, target, permutation = permuted_points()

@@ -18,14 +18,19 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "numpy>=2.2",
-    "pot>=0.9.5",
     "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@9000dfb88da405c2bff976895afdfff6a76096b4",
+    "dataclass-initializer @ git+https://github.com/ry-yoshida-dev/DataclassInitializer.git@2d80f056935ae545f61230bdefd7dbf47382bf65",
+    "numpy>=2.2",
+    "parameter-validator @ git+https://github.com/ry-yoshida-dev/ParameterValidator.git@21143f0b95d4d01dd8096bd77833de6ef384c52d",
+    "pot>=0.9.5",
 ]
 
 [project.urls]
 Homepage = "https://github.com/ry-yoshida-dev/OptimalTransport"
 "Bug Tracker" = "https://github.com/ry-yoshida-dev/OptimalTransport/issues"
+
+[tool.setuptools.package-data]
+optimal_transport = ["py.typed", "config/*/*.yaml"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -43,10 +48,12 @@ strict = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "src"]
+filterwarnings = ["error"]
 
 [dependency-groups]
 dev = [
     "basedpyright>=1.40.2",
+    "dictconfig-handler @ git+https://github.com/ry-yoshida-dev/DictConfigHandler.git@96b0b584648362812e3e9eb847f93c3fbbb1a67f",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.3",
@@ -62,3 +69,4 @@ ignore = ["E501"]
 
 [tool.uv]
 exclude-newer = "7 days"
+

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Concrete `LinearTransportSolver` implementations, one folder per method.
+One folder per method, holding its parameter dataclass and the concrete `LinearTransportSolver` it drives. [config/](../../../config/README.md) holds a YAML preset of each.
 
 ## Components
 

@@ -8,4 +8,5 @@ Exact optimal transport solved by POT's network simplex (`ot.emd`).
 
 | Component | Description |
 |-----------|-------------|
-| [solver.py](./solver.py) | `ExactSolver`. |
+| [parameter.py](./parameter.py) | `ExactParameters`, the validated settings. |
+| [solver.py](./solver.py) | `ExactSolver`, driven by `ExactParameters`. |

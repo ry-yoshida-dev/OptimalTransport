@@ -7,9 +7,9 @@ import ot
 from array_type import Float64Array
 
 from .....method import TransportMethod
-from ...loss import GromovWassersteinLoss
 from ...problem import GromovWassersteinProblem
 from ...solver import GromovWassersteinSolver
+from .parameter import EntropicGromovWassersteinParameters
 
 
 @dataclass(frozen=True)
@@ -20,34 +20,16 @@ class EntropicGromovWassersteinSolver(GromovWassersteinSolver):
 
     Attributes
     ----------
-    regularization : float
-        The entropic regularization strength; choose it relative to the scale
-        of the cost matrices.
-    loss : GromovWassersteinLoss
-        The loss comparing source and target cost entries.
-    max_iterations : int
-        The maximum number of outer iterations.
-    tolerance : float
-        The change of the plan at which iterations stop.
+    parameters : EntropicGromovWassersteinParameters
+        The parameters driving the solver.
     """
 
-    regularization: float
-    loss: GromovWassersteinLoss = GromovWassersteinLoss.SQUARE
-    max_iterations: int = 1000
-    tolerance: float = 1e-9
-
-    def __post_init__(self) -> None:
-        if self.regularization <= 0:
-            raise ValueError("regularization must be greater than 0")
-        if self.max_iterations <= 0:
-            raise ValueError("max_iterations must be greater than 0")
-        if self.tolerance < 0:
-            raise ValueError("tolerance must be non-negative")
+    parameters: EntropicGromovWassersteinParameters
 
     @property
     @override
     def method(self) -> TransportMethod:
-        return TransportMethod.ENTROPIC_GROMOV_WASSERSTEIN
+        return self.parameters.method
 
     @override
     def _compute_plan_and_cost(
@@ -58,10 +40,10 @@ class EntropicGromovWassersteinSolver(GromovWassersteinSolver):
             problem.target_cost_matrix,
             problem.source_weights,
             problem.target_weights,
-            loss_fun=self.loss.value,
-            epsilon=self.regularization,
-            max_iter=self.max_iterations,
-            tol=self.tolerance,
+            loss_fun=self.parameters.loss.value,
+            epsilon=self.parameters.regularization,
+            max_iter=self.parameters.max_iterations,
+            tol=self.parameters.tolerance,
             log=True,
         )
         return matrix, float(log["gw_dist"])

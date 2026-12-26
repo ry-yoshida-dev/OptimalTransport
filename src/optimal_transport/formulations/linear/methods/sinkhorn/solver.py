@@ -9,7 +9,7 @@ from array_type import Float64Array
 from .....method import TransportMethod
 from ...problem import LinearTransportProblem
 from ...solver import LinearTransportSolver
-from .algorithm import SinkhornAlgorithm
+from .parameter import SinkhornParameters
 
 
 @dataclass(frozen=True)
@@ -19,34 +19,16 @@ class SinkhornSolver(LinearTransportSolver):
 
     Attributes
     ----------
-    regularization : float
-        The entropic regularization strength; larger values give smoother plans
-        and faster convergence. Choose it relative to the scale of the costs.
-    algorithm : SinkhornAlgorithm
-        The iteration scheme.
-    max_iterations : int
-        The maximum number of iterations.
-    tolerance : float
-        The marginal violation at which iterations stop.
+    parameters : SinkhornParameters
+        The parameters driving the solver.
     """
 
-    regularization: float
-    algorithm: SinkhornAlgorithm = SinkhornAlgorithm.SINKHORN
-    max_iterations: int = 1000
-    tolerance: float = 1e-9
-
-    def __post_init__(self) -> None:
-        if self.regularization <= 0:
-            raise ValueError("regularization must be greater than 0")
-        if self.max_iterations <= 0:
-            raise ValueError("max_iterations must be greater than 0")
-        if self.tolerance < 0:
-            raise ValueError("tolerance must be non-negative")
+    parameters: SinkhornParameters
 
     @property
     @override
     def method(self) -> TransportMethod:
-        return TransportMethod.SINKHORN
+        return self.parameters.method
 
     @property
     @override
@@ -59,8 +41,8 @@ class SinkhornSolver(LinearTransportSolver):
             problem.source_weights,
             problem.target_weights,
             problem.cost_matrix,
-            reg=self.regularization,
-            method=self.algorithm.value,
-            numItermax=self.max_iterations,
-            stopThr=self.tolerance,
+            reg=self.parameters.regularization,
+            method=self.parameters.algorithm.value,
+            numItermax=self.parameters.max_iterations,
+            stopThr=self.parameters.tolerance,
         )

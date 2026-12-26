@@ -2,7 +2,7 @@
 
 ## Overview
 
-Optimal transport problem formulations, each with its problem type, solver base class, and concrete solvers under `methods/`.
+Optimal transport problem formulations, each with its problem type, solver and parameter base classes, a method config that builds a solver from a config section, and one folder per method under `methods/`.
 
 ## Components
 

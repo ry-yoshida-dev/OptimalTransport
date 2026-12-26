@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import override
 
 import ot
@@ -9,6 +9,7 @@ from array_type import Float64Array
 from .....method import TransportMethod
 from ...problem import LinearTransportProblem
 from ...solver import LinearTransportSolver
+from .parameter import PartialParameters
 
 
 @dataclass(frozen=True)
@@ -22,21 +23,16 @@ class PartialSolver(LinearTransportSolver):
 
     Attributes
     ----------
-    mass : float | None
-        The total mass to transport, or None to transport the smaller of the
-        two total masses.
+    parameters : PartialParameters
+        The parameters driving the solver.
     """
 
-    mass: float | None = None
-
-    def __post_init__(self) -> None:
-        if self.mass is not None and self.mass <= 0:
-            raise ValueError("mass must be greater than 0")
+    parameters: PartialParameters = field(default_factory=PartialParameters)
 
     @property
     @override
     def method(self) -> TransportMethod:
-        return TransportMethod.PARTIAL
+        return self.parameters.method
 
     @property
     @override
@@ -45,12 +41,13 @@ class PartialSolver(LinearTransportSolver):
 
     @override
     def _compute_plan(self, problem: LinearTransportProblem) -> Float64Array:
+        requested_mass = self.parameters.mass
         max_mass = float(
             min(problem.source_weights.sum(), problem.target_weights.sum())
         )
-        if self.mass is not None and self.mass > max_mass:
+        if requested_mass is not None and requested_mass > max_mass:
             raise ValueError(
-                f"mass: {self.mass} exceeds the smaller total mass of the problem, {max_mass}"
+                f"mass: {requested_mass} exceeds the smaller total mass of the problem, {max_mass}"
             )
         # POT accepts only marginals within the simplex; scaling both by the larger
         # total keeps any mass unit and scales the plan back.
@@ -61,9 +58,9 @@ class PartialSolver(LinearTransportSolver):
         # smaller scaled total when the mass equals the smaller total.
         mass = (
             None
-            if self.mass is None
+            if requested_mass is None
             else min(
-                self.mass / scale,
+                requested_mass / scale,
                 float(min(source_weights.sum(), target_weights.sum())),
             )
         )

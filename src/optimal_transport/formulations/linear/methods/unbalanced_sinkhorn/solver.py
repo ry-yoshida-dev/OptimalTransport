@@ -10,8 +10,7 @@ from array_type import Float64Array
 from .....method import TransportMethod
 from ...problem import LinearTransportProblem
 from ...solver import LinearTransportSolver
-from .algorithm import UnbalancedSinkhornAlgorithm
-from .regularization import EntropicRegularization
+from .parameter import UnbalancedSinkhornParameters
 
 
 @dataclass(frozen=True)
@@ -25,42 +24,16 @@ class UnbalancedSinkhornSolver(LinearTransportSolver):
 
     Attributes
     ----------
-    regularization : float
-        The entropic regularization strength.
-    marginal_relaxation : float
-        The weight of the KL penalty on deviating from each marginal; larger
-        values enforce the marginals more strictly.
-    regularization_type : EntropicRegularization
-        The entropic regularization term.
-    algorithm : UnbalancedSinkhornAlgorithm
-        The iteration scheme.
-    max_iterations : int
-        The maximum number of iterations.
-    tolerance : float
-        The change in scaling vectors at which iterations stop.
+    parameters : UnbalancedSinkhornParameters
+        The parameters driving the solver.
     """
 
-    regularization: float
-    marginal_relaxation: float
-    regularization_type: EntropicRegularization = EntropicRegularization.KL
-    algorithm: UnbalancedSinkhornAlgorithm = UnbalancedSinkhornAlgorithm.SINKHORN
-    max_iterations: int = 1000
-    tolerance: float = 1e-6
-
-    def __post_init__(self) -> None:
-        if self.regularization <= 0:
-            raise ValueError("regularization must be greater than 0")
-        if self.marginal_relaxation <= 0:
-            raise ValueError("marginal_relaxation must be greater than 0")
-        if self.max_iterations <= 0:
-            raise ValueError("max_iterations must be greater than 0")
-        if self.tolerance < 0:
-            raise ValueError("tolerance must be non-negative")
+    parameters: UnbalancedSinkhornParameters
 
     @property
     @override
     def method(self) -> TransportMethod:
-        return TransportMethod.UNBALANCED_SINKHORN
+        return self.parameters.method
 
     @property
     @override
@@ -81,10 +54,10 @@ class UnbalancedSinkhornSolver(LinearTransportSolver):
                 problem.source_weights,
                 problem.target_weights,
                 problem.cost_matrix,
-                reg=self.regularization,
-                reg_m=self.marginal_relaxation,
-                method=self.algorithm.value,
-                reg_type=self.regularization_type.value,
-                numItermax=self.max_iterations,
-                stopThr=self.tolerance,
+                reg=self.parameters.regularization,
+                reg_m=self.parameters.marginal_relaxation,
+                method=self.parameters.algorithm.value,
+                reg_type=self.parameters.regularization_type.value,
+                numItermax=self.parameters.max_iterations,
+                stopThr=self.parameters.tolerance,
             )

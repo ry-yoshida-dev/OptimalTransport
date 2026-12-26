@@ -1,0 +1,6 @@
+method: Sinkhorn
+parameters:
+  regularization: 0.1
+  algorithm: sinkhorn
+  max_iterations: 1000
+  tolerance: 1.0e-09
