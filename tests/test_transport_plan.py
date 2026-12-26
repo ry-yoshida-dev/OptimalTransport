@@ -4,7 +4,10 @@ import unittest
 
 import numpy as np
 
-from optimal_transport import TransportMethod, TransportPlan
+from optimal_transport import (
+    TransportMethod,
+    TransportPlan,
+)
 
 
 def partial_plan() -> TransportPlan:

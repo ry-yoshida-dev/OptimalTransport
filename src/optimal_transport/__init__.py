@@ -1,20 +1,30 @@
+"""OptimalTransport: typed POT-backed optimal transport solvers with a common problem and plan API."""
+
 from .cost_metric import CostMetric
-from .gromov import (
+from .formulations import (
+    EntropicGromovWassersteinParameters,
     EntropicGromovWassersteinSolver,
+    EntropicRegularization,
+    ExactGromovWassersteinParameters,
     ExactGromovWassersteinSolver,
-    GromovLoss,
+    ExactParameters,
+    ExactSolver,
+    GromovWassersteinLoss,
+    GromovWassersteinMethodConfig,
+    GromovWassersteinParameters,
     GromovWassersteinProblem,
     GromovWassersteinSolver,
-)
-from .linear import (
-    EntropicRegularization,
-    ExactSolver,
+    LinearTransportMethodConfig,
+    LinearTransportParameters,
     LinearTransportProblem,
     LinearTransportSolver,
+    PartialParameters,
     PartialSolver,
     SinkhornAlgorithm,
+    SinkhornParameters,
     SinkhornSolver,
     UnbalancedSinkhornAlgorithm,
+    UnbalancedSinkhornParameters,
     UnbalancedSinkhornSolver,
 )
 from .method import TransportMethod
@@ -22,20 +32,30 @@ from .plan import TransportPlan
 
 __all__ = [
     "CostMetric",
+    "EntropicGromovWassersteinParameters",
     "EntropicGromovWassersteinSolver",
     "EntropicRegularization",
+    "ExactGromovWassersteinParameters",
     "ExactGromovWassersteinSolver",
+    "ExactParameters",
     "ExactSolver",
-    "GromovLoss",
+    "GromovWassersteinLoss",
+    "GromovWassersteinMethodConfig",
+    "GromovWassersteinParameters",
     "GromovWassersteinProblem",
     "GromovWassersteinSolver",
+    "LinearTransportMethodConfig",
+    "LinearTransportParameters",
     "LinearTransportProblem",
     "LinearTransportSolver",
+    "PartialParameters",
     "PartialSolver",
     "SinkhornAlgorithm",
+    "SinkhornParameters",
     "SinkhornSolver",
     "TransportMethod",
     "TransportPlan",
     "UnbalancedSinkhornAlgorithm",
+    "UnbalancedSinkhornParameters",
     "UnbalancedSinkhornSolver",
 ]

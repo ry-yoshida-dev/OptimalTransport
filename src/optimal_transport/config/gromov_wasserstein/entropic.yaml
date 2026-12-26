@@ -1,0 +1,6 @@
+method: EntropicGromovWasserstein
+parameters:
+  regularization: 0.1
+  loss: square_loss
+  max_iterations: 1000
+  tolerance: 1.0e-09

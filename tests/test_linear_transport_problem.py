@@ -4,7 +4,10 @@ import unittest
 
 import numpy as np
 
-from optimal_transport import CostMetric, LinearTransportProblem
+from optimal_transport import (
+    CostMetric,
+    LinearTransportProblem,
+)
 from tests.helpers import shifted_points
 
 

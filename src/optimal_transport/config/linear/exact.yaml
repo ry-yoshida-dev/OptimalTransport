@@ -1,0 +1,4 @@
+method: Exact
+parameters:
+  max_iterations: 100000
+  n_threads: 1

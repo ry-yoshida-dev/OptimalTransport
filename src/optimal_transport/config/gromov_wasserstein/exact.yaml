@@ -1,0 +1,6 @@
+method: GromovWasserstein
+parameters:
+  loss: square_loss
+  max_iterations: 10000
+  relative_tolerance: 1.0e-09
+  absolute_tolerance: 1.0e-09

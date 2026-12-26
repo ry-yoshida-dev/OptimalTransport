@@ -1,3 +1,5 @@
+"""TransportPlan, the result every solver returns."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

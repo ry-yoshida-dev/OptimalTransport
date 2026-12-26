@@ -1,0 +1,8 @@
+method: UnbalancedSinkhorn
+parameters:
+  regularization: 0.1
+  marginal_relaxation: 1.0
+  regularization_type: kl
+  algorithm: sinkhorn
+  max_iterations: 1000
+  tolerance: 1.0e-06
