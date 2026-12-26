@@ -7,7 +7,7 @@ import numpy as np
 from optimal_transport import (
     EntropicGromovWassersteinSolver,
     ExactGromovWassersteinSolver,
-    GromovLoss,
+    GromovWassersteinLoss,
     GromovWassersteinProblem,
     TransportMethod,
 )
@@ -60,7 +60,7 @@ class TestGromovWassersteinSolvers(unittest.TestCase):
         source, target, _ = permuted_points()
         problem = GromovWassersteinProblem.from_samples(source, target)
         for solver in (
-            ExactGromovWassersteinSolver(loss=GromovLoss.SQUARE),
+            ExactGromovWassersteinSolver(loss=GromovWassersteinLoss.SQUARE),
             EntropicGromovWassersteinSolver(regularization=5.0),
         ):
             plan = solver.solve(problem)

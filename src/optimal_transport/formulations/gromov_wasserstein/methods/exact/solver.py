@@ -6,10 +6,10 @@ from typing import override
 import ot
 from array_type import Float64Array
 
-from ...method import TransportMethod
-from ..loss import GromovLoss
-from ..problem import GromovWassersteinProblem
-from ..solver import GromovWassersteinSolver
+from .....method import TransportMethod
+from ...loss import GromovWassersteinLoss
+from ...problem import GromovWassersteinProblem
+from ...solver import GromovWassersteinSolver
 
 
 @dataclass(frozen=True)
@@ -20,7 +20,7 @@ class ExactGromovWassersteinSolver(GromovWassersteinSolver):
 
     Attributes
     ----------
-    loss : GromovLoss
+    loss : GromovWassersteinLoss
         The loss comparing source and target cost entries.
     max_iterations : int
         The maximum number of conditional gradient iterations.
@@ -30,7 +30,7 @@ class ExactGromovWassersteinSolver(GromovWassersteinSolver):
         The absolute change of the objective at which iterations stop.
     """
 
-    loss: GromovLoss = GromovLoss.SQUARE
+    loss: GromovWassersteinLoss = GromovWassersteinLoss.SQUARE
     max_iterations: int = 10000
     relative_tolerance: float = 1e-9
     absolute_tolerance: float = 1e-9

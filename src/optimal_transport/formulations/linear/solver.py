@@ -5,8 +5,8 @@ from abc import ABC, abstractmethod
 import numpy as np
 from array_type import Float64Array
 
-from ..method import TransportMethod
-from ..plan import TransportPlan
+from ...method import TransportMethod
+from ...plan import TransportPlan
 from .problem import LinearTransportProblem
 
 

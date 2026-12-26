@@ -1,4 +1,4 @@
-# gromov
+# gromov_wasserstein
 
 ## Overview
 
@@ -10,8 +10,8 @@ Gromov-Wasserstein transport, which matches two point sets by comparing the cost
 |-----------|-------------|
 | [problem.py](./problem.py) | `GromovWassersteinProblem`, built from intra-set cost matrices or from samples. |
 | [solver.py](./solver.py) | Abstract base class for Gromov-Wasserstein solvers. |
-| [solvers/](./solvers/README.md) | Concrete solvers. |
-| [loss.py](./loss.py) | `GromovLoss` enum comparing source and target cost entries. |
+| [methods/](./methods/README.md) | Concrete solvers, one folder per method. |
+| [loss.py](./loss.py) | `GromovWassersteinLoss` enum comparing source and target cost entries. |
 
 ## Examples
 

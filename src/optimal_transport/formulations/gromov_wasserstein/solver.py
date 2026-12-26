@@ -4,8 +4,8 @@ from abc import ABC, abstractmethod
 
 from array_type import Float64Array
 
-from ..method import TransportMethod
-from ..plan import TransportPlan
+from ...method import TransportMethod
+from ...plan import TransportPlan
 from .problem import GromovWassersteinProblem
 
 

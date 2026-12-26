@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class GromovLoss(Enum):
+class GromovWassersteinLoss(Enum):
     """
     Loss comparing a source cost entry with a target cost entry.
 

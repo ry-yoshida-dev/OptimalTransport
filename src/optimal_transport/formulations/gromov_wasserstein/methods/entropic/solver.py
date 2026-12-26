@@ -6,10 +6,10 @@ from typing import override
 import ot
 from array_type import Float64Array
 
-from ...method import TransportMethod
-from ..loss import GromovLoss
-from ..problem import GromovWassersteinProblem
-from ..solver import GromovWassersteinSolver
+from .....method import TransportMethod
+from ...loss import GromovWassersteinLoss
+from ...problem import GromovWassersteinProblem
+from ...solver import GromovWassersteinSolver
 
 
 @dataclass(frozen=True)
@@ -23,7 +23,7 @@ class EntropicGromovWassersteinSolver(GromovWassersteinSolver):
     regularization : float
         The entropic regularization strength; choose it relative to the scale
         of the cost matrices.
-    loss : GromovLoss
+    loss : GromovWassersteinLoss
         The loss comparing source and target cost entries.
     max_iterations : int
         The maximum number of outer iterations.
@@ -32,7 +32,7 @@ class EntropicGromovWassersteinSolver(GromovWassersteinSolver):
     """
 
     regularization: float
-    loss: GromovLoss = GromovLoss.SQUARE
+    loss: GromovWassersteinLoss = GromovWassersteinLoss.SQUARE
     max_iterations: int = 1000
     tolerance: float = 1e-9
 

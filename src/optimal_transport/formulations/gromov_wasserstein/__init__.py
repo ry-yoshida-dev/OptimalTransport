@@ -1,12 +1,12 @@
-from .loss import GromovLoss
+from .loss import GromovWassersteinLoss
+from .methods import EntropicGromovWassersteinSolver, ExactGromovWassersteinSolver
 from .problem import GromovWassersteinProblem
 from .solver import GromovWassersteinSolver
-from .solvers import EntropicGromovWassersteinSolver, ExactGromovWassersteinSolver
 
 __all__ = [
     "EntropicGromovWassersteinSolver",
     "ExactGromovWassersteinSolver",
-    "GromovLoss",
+    "GromovWassersteinLoss",
     "GromovWassersteinProblem",
     "GromovWassersteinSolver",
 ]

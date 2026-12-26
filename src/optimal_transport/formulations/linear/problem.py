@@ -7,8 +7,8 @@ import ot
 from array_type import Float64Array, NumericArray
 from numpy.typing import ArrayLike
 
-from ..array_validation import to_marginal_weights, to_read_only_float_array
-from ..cost_metric import CostMetric
+from ...array_validation import to_marginal_weights, to_read_only_float_array
+from ...cost_metric import CostMetric
 
 
 @dataclass(frozen=True, eq=False)

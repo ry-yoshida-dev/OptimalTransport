@@ -1,14 +1,14 @@
-from .entropic_regularization import EntropicRegularization
-from .problem import LinearTransportProblem
-from .sinkhorn_algorithm import SinkhornAlgorithm
-from .solver import LinearTransportSolver
-from .solvers import (
+from .methods import (
+    EntropicRegularization,
     ExactSolver,
     PartialSolver,
+    SinkhornAlgorithm,
     SinkhornSolver,
+    UnbalancedSinkhornAlgorithm,
     UnbalancedSinkhornSolver,
 )
-from .unbalanced_sinkhorn_algorithm import UnbalancedSinkhornAlgorithm
+from .problem import LinearTransportProblem
+from .solver import LinearTransportSolver
 
 __all__ = [
     "EntropicRegularization",

@@ -7,11 +7,11 @@ from typing import override
 import ot
 from array_type import Float64Array
 
-from ...method import TransportMethod
-from ..entropic_regularization import EntropicRegularization
-from ..problem import LinearTransportProblem
-from ..solver import LinearTransportSolver
-from ..unbalanced_sinkhorn_algorithm import UnbalancedSinkhornAlgorithm
+from .....method import TransportMethod
+from ...problem import LinearTransportProblem
+from ...solver import LinearTransportSolver
+from .algorithm import UnbalancedSinkhornAlgorithm
+from .regularization import EntropicRegularization
 
 
 @dataclass(frozen=True)

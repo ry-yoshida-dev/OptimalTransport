@@ -10,10 +10,7 @@ Optimal transport whose objective is linear in the plan: the cost of moving mass
 |-----------|-------------|
 | [problem.py](./problem.py) | `LinearTransportProblem`, built from a cost matrix or from samples. |
 | [solver.py](./solver.py) | Abstract base class for linear transport solvers. |
-| [solvers/](./solvers/README.md) | Concrete solvers. |
-| [sinkhorn_algorithm.py](./sinkhorn_algorithm.py) | `SinkhornAlgorithm` enum for `SinkhornSolver`. |
-| [unbalanced_sinkhorn_algorithm.py](./unbalanced_sinkhorn_algorithm.py) | `UnbalancedSinkhornAlgorithm` enum for `UnbalancedSinkhornSolver`. |
-| [entropic_regularization.py](./entropic_regularization.py) | `EntropicRegularization` enum for `UnbalancedSinkhornSolver`. |
+| [methods/](./methods/README.md) | Concrete solvers, one folder per method. |
 
 ## Examples
 

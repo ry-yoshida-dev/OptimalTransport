@@ -1,14 +1,12 @@
 from .cost_metric import CostMetric
-from .gromov import (
+from .formulations import (
     EntropicGromovWassersteinSolver,
+    EntropicRegularization,
     ExactGromovWassersteinSolver,
-    GromovLoss,
+    ExactSolver,
+    GromovWassersteinLoss,
     GromovWassersteinProblem,
     GromovWassersteinSolver,
-)
-from .linear import (
-    EntropicRegularization,
-    ExactSolver,
     LinearTransportProblem,
     LinearTransportSolver,
     PartialSolver,
@@ -26,7 +24,7 @@ __all__ = [
     "EntropicRegularization",
     "ExactGromovWassersteinSolver",
     "ExactSolver",
-    "GromovLoss",
+    "GromovWassersteinLoss",
     "GromovWassersteinProblem",
     "GromovWassersteinSolver",
     "LinearTransportProblem",

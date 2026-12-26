@@ -2,15 +2,14 @@
 
 ## Overview
 
-Unified optimal transport interface. `linear/` covers problems with a cost between source and target points, and `gromov/` problems that compare the internal geometry of two point sets.
+Unified optimal transport interface. Each folder of [formulations/](./formulations/README.md) holds one problem formulation with its solvers; the files here are shared by all of them.
 
 ## Components
 
 | Component | Description |
 |-----------|-------------|
+| [formulations/](./formulations/README.md) | Problem formulations and their solvers. |
+| [plan.py](./plan.py) | `TransportPlan`, the result type every solver returns. |
 | [method.py](./method.py) | `TransportMethod` enum of the methods that produce a plan. |
 | [cost_metric.py](./cost_metric.py) | `CostMetric` enum of ground metrics for building cost matrices from samples. |
 | [array_validation.py](./array_validation.py) | Validation of input arrays and marginal weights. |
-| [plan.py](./plan.py) | `TransportPlan`, the shared result type. |
-| [linear/](./linear/README.md) | Optimal transport with a source-to-target cost matrix. |
-| [gromov/](./gromov/README.md) | Gromov-Wasserstein transport. |

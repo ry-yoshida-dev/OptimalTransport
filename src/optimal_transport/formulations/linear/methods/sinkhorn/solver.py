@@ -6,10 +6,10 @@ from typing import override
 import ot
 from array_type import Float64Array
 
-from ...method import TransportMethod
-from ..problem import LinearTransportProblem
-from ..sinkhorn_algorithm import SinkhornAlgorithm
-from ..solver import LinearTransportSolver
+from .....method import TransportMethod
+from ...problem import LinearTransportProblem
+from ...solver import LinearTransportSolver
+from .algorithm import SinkhornAlgorithm
 
 
 @dataclass(frozen=True)
