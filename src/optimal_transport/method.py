@@ -1,3 +1,5 @@
+"""TransportMethod, the methods that produce a transport plan."""
+
 from enum import Enum
 
 

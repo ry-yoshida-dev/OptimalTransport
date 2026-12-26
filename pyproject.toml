@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "optimal-transport"
-version = "0.0.1"
+version = "0.1.0"
 authors = [
   { name = "Ryuto Yoshida" },
 ]
@@ -18,14 +18,19 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
+    "array-type>=0.1.0",
+    "dataclass-initializer>=0.2.0",
     "numpy>=2.2",
+    "parameter-validator>=0.1.0",
     "pot>=0.9.5",
-    "array-type @ git+https://github.com/ry-yoshida-dev/ArrayType.git@main",
 ]
 
 [project.urls]
 Homepage = "https://github.com/ry-yoshida-dev/OptimalTransport"
 "Bug Tracker" = "https://github.com/ry-yoshida-dev/OptimalTransport/issues"
+
+[tool.setuptools.package-data]
+optimal_transport = ["py.typed", "config/*/*.yaml"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -47,6 +52,7 @@ pythonpath = [".", "src"]
 [dependency-groups]
 dev = [
     "basedpyright>=1.40.2",
+    "dictconfig-handler>=0.2.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.3",
@@ -57,8 +63,25 @@ target-version = "py312"
 extend-exclude = ["stubs"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B"]
+select = ["E", "F", "W", "I", "UP", "B", "D", "ANN", "ISC001", "ISC002", "PGH003"]
 ignore = ["E501"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D100", "D101", "D102", "D103", "D104"]
 
 [tool.uv]
 exclude-newer = "7 days"
+exclude-newer-package = {array-type = false, dataclass-initializer = false, dictconfig-handler = false, parameter-validator = false}
+
+[[tool.uv.index]]
+name = "ry-yoshida-dev"
+url = "https://ry-yoshida-dev.github.io/python-index/simple/"
+
+[tool.uv.sources]
+array-type = {index = "ry-yoshida-dev"}
+dataclass-initializer = {index = "ry-yoshida-dev"}
+dictconfig-handler = {index = "ry-yoshida-dev"}
+parameter-validator = {index = "ry-yoshida-dev"}
