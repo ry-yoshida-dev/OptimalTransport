@@ -1,3 +1,5 @@
+"""ExactGromovWassersteinParameters, the settings of conditional-gradient Gromov-Wasserstein transport."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -14,8 +16,7 @@ class ExactGromovWassersteinParameters(
     GromovWassersteinParameters, method=TransportMethod.GROMOV_WASSERSTEIN
 ):
     """
-    Parameters of Gromov-Wasserstein transport by POT's conditional gradient
-    (``ot.gromov.gromov_wasserstein``).
+    Parameters of Gromov-Wasserstein transport by POT's conditional gradient (``ot.gromov.gromov_wasserstein``).
 
     Attributes
     ----------
@@ -35,6 +36,7 @@ class ExactGromovWassersteinParameters(
     absolute_tolerance: float = 1e-9
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_instances(GromovWassersteinLoss, loss=self.loss)
         ParameterValidator.require_integers(max_iterations=self.max_iterations)
         ParameterValidator.require_real_numbers(

@@ -1,3 +1,5 @@
+"""SinkhornParameters, the settings of entropy-regularized optimal transport."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -33,6 +35,7 @@ class SinkhornParameters(LinearTransportParameters, method=TransportMethod.SINKH
     tolerance: float = 1e-9
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_finite_numbers(regularization=self.regularization)
         ParameterValidator.require_instances(
             SinkhornAlgorithm, algorithm=self.algorithm

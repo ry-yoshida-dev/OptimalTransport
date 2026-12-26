@@ -1,3 +1,5 @@
+"""ExactGromovWassersteinSolver, Gromov-Wasserstein transport by conditional gradient."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -15,8 +17,7 @@ from .parameter import ExactGromovWassersteinParameters
 @dataclass(frozen=True)
 class ExactGromovWassersteinSolver(GromovWassersteinSolver):
     """
-    Gromov-Wasserstein transport solved by POT's conditional gradient
-    (``ot.gromov.gromov_wasserstein``).
+    Gromov-Wasserstein transport solved by POT's conditional gradient (``ot.gromov.gromov_wasserstein``).
 
     Attributes
     ----------

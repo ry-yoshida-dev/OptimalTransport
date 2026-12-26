@@ -1,3 +1,5 @@
+"""OptimalTransport: typed POT-backed optimal transport solvers with a common problem and plan API."""
+
 from .cost_metric import CostMetric
 from .formulations import (
     EntropicGromovWassersteinParameters,

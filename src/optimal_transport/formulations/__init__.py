@@ -1,3 +1,5 @@
+"""Optimal transport problem formulations and their solvers."""
+
 from .gromov_wasserstein import (
     EntropicGromovWassersteinParameters,
     EntropicGromovWassersteinSolver,

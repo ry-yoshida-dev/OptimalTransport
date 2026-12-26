@@ -1,3 +1,5 @@
+"""GromovWassersteinProblem, a Gromov-Wasserstein problem between two metric-measure spaces."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

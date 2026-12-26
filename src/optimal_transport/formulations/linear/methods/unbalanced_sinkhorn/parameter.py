@@ -1,3 +1,5 @@
+"""UnbalancedSinkhornParameters, the settings of unbalanced entropic transport."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -15,8 +17,7 @@ class UnbalancedSinkhornParameters(
     LinearTransportParameters, method=TransportMethod.UNBALANCED_SINKHORN
 ):
     """
-    Parameters of entropy-regularized transport with KL-relaxed marginals by
-    POT's ``ot.unbalanced.sinkhorn_unbalanced``.
+    Parameters of entropy-regularized transport with KL-relaxed marginals by POT's ``ot.unbalanced.sinkhorn_unbalanced``.
 
     Attributes
     ----------
@@ -43,6 +44,7 @@ class UnbalancedSinkhornParameters(
     tolerance: float = 1e-6
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_finite_numbers(
             regularization=self.regularization,
             marginal_relaxation=self.marginal_relaxation,

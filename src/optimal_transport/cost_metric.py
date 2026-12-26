@@ -1,3 +1,5 @@
+"""CostMetric, the ground metrics for building cost matrices from samples."""
+
 from enum import Enum
 
 

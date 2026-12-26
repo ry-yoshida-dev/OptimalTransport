@@ -1,3 +1,5 @@
+"""GromovWassersteinParameters, the base class of Gromov-Wasserstein method parameters."""
+
 from __future__ import annotations
 
 from abc import ABC
@@ -24,6 +26,7 @@ class GromovWassersteinParameters(ABC):
     _types: ClassVar[dict[TransportMethod, type[GromovWassersteinParameters]]] = {}
 
     def __init_subclass__(cls, *, method: TransportMethod) -> None:
+        """Register the subclass as the parameters of its method."""
         super().__init_subclass__()
         if method in GromovWassersteinParameters._types:
             raise TypeError(f"{method.value} already has Gromov-Wasserstein parameters")

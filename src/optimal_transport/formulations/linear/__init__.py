@@ -1,3 +1,5 @@
+"""Linear optimal transport with a source-to-target cost matrix."""
+
 from .method_config import LinearTransportMethodConfig
 from .methods import (
     EntropicRegularization,

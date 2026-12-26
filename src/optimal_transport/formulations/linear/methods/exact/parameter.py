@@ -1,3 +1,5 @@
+"""ExactParameters, the settings of exact optimal transport."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -25,6 +27,7 @@ class ExactParameters(LinearTransportParameters, method=TransportMethod.EXACT):
     n_threads: int = 1
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_integers(
             max_iterations=self.max_iterations, n_threads=self.n_threads
         )

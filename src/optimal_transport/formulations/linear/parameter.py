@@ -1,3 +1,5 @@
+"""LinearTransportParameters, the base class of linear transport method parameters."""
+
 from __future__ import annotations
 
 from abc import ABC
@@ -24,6 +26,7 @@ class LinearTransportParameters(ABC):
     _types: ClassVar[dict[TransportMethod, type[LinearTransportParameters]]] = {}
 
     def __init_subclass__(cls, *, method: TransportMethod) -> None:
+        """Register the subclass as the parameters of its method."""
         super().__init_subclass__()
         if method in LinearTransportParameters._types:
             raise TypeError(f"{method.value} already has linear transport parameters")

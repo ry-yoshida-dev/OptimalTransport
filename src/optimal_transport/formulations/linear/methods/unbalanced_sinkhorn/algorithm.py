@@ -1,3 +1,5 @@
+"""UnbalancedSinkhornAlgorithm, the iteration schemes of unbalanced Sinkhorn."""
+
 from enum import Enum
 
 

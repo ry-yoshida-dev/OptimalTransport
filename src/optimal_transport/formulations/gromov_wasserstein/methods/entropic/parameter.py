@@ -1,3 +1,5 @@
+"""EntropicGromovWassersteinParameters, the settings of entropic Gromov-Wasserstein transport."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -14,8 +16,7 @@ class EntropicGromovWassersteinParameters(
     GromovWassersteinParameters, method=TransportMethod.ENTROPIC_GROMOV_WASSERSTEIN
 ):
     """
-    Parameters of entropy-regularized Gromov-Wasserstein transport by POT's
-    projected gradient descent (``ot.gromov.entropic_gromov_wasserstein``).
+    Parameters of entropy-regularized Gromov-Wasserstein transport by POT's projected gradient descent (``ot.gromov.entropic_gromov_wasserstein``).
 
     Attributes
     ----------
@@ -36,6 +37,7 @@ class EntropicGromovWassersteinParameters(
     tolerance: float = 1e-9
 
     def __post_init__(self) -> None:
+        """Validate the settings."""
         ParameterValidator.require_finite_numbers(regularization=self.regularization)
         ParameterValidator.require_instances(GromovWassersteinLoss, loss=self.loss)
         ParameterValidator.require_integers(max_iterations=self.max_iterations)

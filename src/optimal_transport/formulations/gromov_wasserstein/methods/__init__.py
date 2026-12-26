@@ -1,3 +1,5 @@
+"""Gromov-Wasserstein methods, each with its parameters and solver."""
+
 from .entropic import (
     EntropicGromovWassersteinParameters,
     EntropicGromovWassersteinSolver,

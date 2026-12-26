@@ -1,3 +1,5 @@
+"""ExactSolver, exact optimal transport by network simplex."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

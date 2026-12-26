@@ -1,3 +1,5 @@
+"""EntropicGromovWassersteinSolver, entropy-regularized Gromov-Wasserstein transport."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -15,8 +17,7 @@ from .parameter import EntropicGromovWassersteinParameters
 @dataclass(frozen=True)
 class EntropicGromovWassersteinSolver(GromovWassersteinSolver):
     """
-    Entropy-regularized Gromov-Wasserstein transport solved by POT's projected
-    gradient descent (``ot.gromov.entropic_gromov_wasserstein``).
+    Entropy-regularized Gromov-Wasserstein transport solved by POT's projected gradient descent (``ot.gromov.entropic_gromov_wasserstein``).
 
     Attributes
     ----------

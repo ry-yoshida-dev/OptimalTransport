@@ -1,3 +1,5 @@
+"""Linear transport methods, each with its parameters and solver."""
+
 from .exact import ExactParameters, ExactSolver
 from .partial import PartialParameters, PartialSolver
 from .sinkhorn import SinkhornAlgorithm, SinkhornParameters, SinkhornSolver

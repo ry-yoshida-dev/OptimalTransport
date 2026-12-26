@@ -1,3 +1,5 @@
+"""UnbalancedSinkhornSolver, entropy-regularized transport with relaxed marginals."""
+
 from __future__ import annotations
 
 import warnings
@@ -16,8 +18,7 @@ from .parameter import UnbalancedSinkhornParameters
 @dataclass(frozen=True)
 class UnbalancedSinkhornSolver(LinearTransportSolver):
     """
-    Entropy-regularized transport with KL-relaxed marginals, solved by POT's
-    ``ot.unbalanced.sinkhorn_unbalanced``.
+    Entropy-regularized transport with KL-relaxed marginals, solved by POT's ``ot.unbalanced.sinkhorn_unbalanced``.
 
     The marginals need not carry the same total mass; mass can be created or
     destroyed at a price set by ``marginal_relaxation``.

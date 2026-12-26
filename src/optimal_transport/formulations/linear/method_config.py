@@ -1,3 +1,5 @@
+"""LinearTransportMethodConfig, a linear transport method and its parameters from a config section."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -43,10 +45,12 @@ class LinearTransportMethodConfig:
     parameters: dict[str, object | None] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
+        """Validate the parameters by building them."""
         _ = self.build_parameters()
 
     @override
     def __eq__(self, other: object) -> bool:
+        """Compare the parameters the two configs build."""
         if not isinstance(other, LinearTransportMethodConfig):
             return NotImplemented
         return self.build_parameters() == other.build_parameters()

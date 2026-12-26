@@ -1,3 +1,5 @@
+"""Entropy-regularized Gromov-Wasserstein transport."""
+
 from .parameter import EntropicGromovWassersteinParameters
 from .solver import EntropicGromovWassersteinSolver
 

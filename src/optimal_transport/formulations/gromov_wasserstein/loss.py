@@ -1,3 +1,5 @@
+"""GromovWassersteinLoss, the losses comparing source and target cost entries."""
+
 from enum import Enum
 
 

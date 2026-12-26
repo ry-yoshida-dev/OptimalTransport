@@ -1,3 +1,5 @@
+"""PartialSolver, exact transport of a fixed amount of mass."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -15,8 +17,7 @@ from .parameter import PartialParameters
 @dataclass(frozen=True)
 class PartialSolver(LinearTransportSolver):
     """
-    Exact transport of a fixed amount of mass, solved by POT's
-    ``ot.partial.partial_wasserstein``.
+    Exact transport of a fixed amount of mass, solved by POT's ``ot.partial.partial_wasserstein``.
 
     Points that are expensive to match can be left out, which makes the plan
     robust to outliers and to points without a counterpart.

@@ -1,3 +1,5 @@
+"""Gromov-Wasserstein transport, which compares the internal geometry of two point sets."""
+
 from .loss import GromovWassersteinLoss
 from .method_config import GromovWassersteinMethodConfig
 from .methods import (

@@ -1,3 +1,5 @@
+"""EntropicRegularization, the entropic terms of the unbalanced Sinkhorn objective."""
+
 from enum import Enum
 
 

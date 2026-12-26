@@ -1,3 +1,5 @@
+"""GromovWassersteinSolver, the base class of Gromov-Wasserstein solvers."""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod

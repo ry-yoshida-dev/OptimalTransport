@@ -1,3 +1,5 @@
+"""SinkhornSolver, entropy-regularized optimal transport."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
